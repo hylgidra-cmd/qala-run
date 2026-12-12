@@ -9,7 +9,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
@@ -17,11 +16,13 @@ import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import com.dontstop.qalarun.R
 import com.dontstop.qalarun.data.auth.SessionState
-import com.dontstop.qalarun.ui.auth.AccountStub
+import com.dontstop.qalarun.ui.clan.ClanRoute
 import com.dontstop.qalarun.ui.components.BottomBar
-import com.dontstop.qalarun.ui.components.PlaceholderScreen
+import com.dontstop.qalarun.ui.history.HistoryRoute
+import com.dontstop.qalarun.ui.leaderboard.LeaderboardRoute
+import com.dontstop.qalarun.ui.map.MapRoute
+import com.dontstop.qalarun.ui.profile.ProfileRoute
 
 /**
  * The shell: one back stack per bottom-bar tab, so switching tabs keeps each
@@ -35,6 +36,7 @@ fun AppRoot(session: SessionState, onSignIn: () -> Unit, onSignOut: () -> Unit) 
     val tabs = TopLevelTab.entries
     val home = TopLevelTab.Home.ordinal
     var selected by rememberSaveable { mutableIntStateOf(home) }
+    var openSubSignal by rememberSaveable { mutableIntStateOf(0) }
     val stacks = tabs.map { rememberNavBackStack(it.root) }
     val current = stacks[selected]
 
@@ -48,11 +50,33 @@ fun AppRoot(session: SessionState, onSignIn: () -> Unit, onSignOut: () -> Unit) 
     }
 
     val provider = entryProvider<NavKey> {
-        entry<MapKey> { PlaceholderScreen(stringResource(R.string.tab_map)) }
-        entry<HistoryKey> { PlaceholderScreen(stringResource(R.string.tab_history)) }
-        entry<ClanKey> { PlaceholderScreen(stringResource(R.string.tab_clan)) }
-        entry<LeaderboardKey> { PlaceholderScreen(stringResource(R.string.tab_leaderboard)) }
-        entry<ProfileKey> { AccountStub(session, onSignIn = onSignIn, onSignOut = onSignOut) }
+        entry<MapKey> {
+            MapRoute(
+                session = session,
+                onRequireSignIn = onSignIn,
+                onOpenSubscription = {
+                    openSubSignal++
+                    selected = TopLevelTab.Profile.ordinal
+                },
+            )
+        }
+        entry<HistoryKey> {
+            HistoryRoute(session = session, onSignIn = onSignIn)
+        }
+        entry<ClanKey> {
+            ClanRoute(session = session, onSignIn = onSignIn)
+        }
+        entry<LeaderboardKey> {
+            LeaderboardRoute()
+        }
+        entry<ProfileKey> {
+            ProfileRoute(
+                session = session,
+                openSubscriptionSignal = openSubSignal,
+                onSignIn = onSignIn,
+                onSignOut = onSignOut,
+            )
+        }
     }
 
     val decorated = stacks.map { stack ->

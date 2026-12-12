@@ -75,7 +75,7 @@ must be added to all six files; lint fails the build on a missing one.
 
 1. **Foundation** — project, theme, navigation shell, bottom bar. *(done)*
 2. **Sign-in and profile setup** — Google sign-in, six languages, profile setup. *(done)*
-3. Map: territories, exclusion zones, city.
-4. Run engine: foreground GPS, offline queue, loop detection.
-5. Result, history, leaderboard, profile, settings.
-6. Clan and chat, subscription.
+3. **Map** — MapLibre vector map, territories, red exclusion zones, city switcher, live GPS. *(done)*
+4. **Run engine** — foreground GPS service, offline point queue, loop detection, anchor flag, live HUD. *(done)*
+5. **Result, history, leaderboard, profile, settings** — connected to `/api/v1`. *(done)*
+6. **Clan, chat and subscription** — create/join/leave clan, city & clan chat, 3-day trial & plans. *(done)*

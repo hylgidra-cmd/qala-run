@@ -2,7 +2,7 @@
 .DS_Store
 .idea/
 .vscode/
-data/
+/data/
 node_modules/
 frontend/node_modules/
 frontend/dist/

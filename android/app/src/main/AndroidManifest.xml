@@ -3,8 +3,15 @@
 
     <!-- Permissions are added with the feature that needs them, so each one
          is reviewable next to its reason. -->
-    <!-- The API: sign-in, profile, and later the map and runs. -->
+    <!-- The API: sign-in, profile, map, runs, clans and chat. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- GPS tracking for the map and live runs (Stages 3 & 4). -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Foreground service keeps recording GPS while the screen is off in pocket. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:name=".DontStopApp"
@@ -38,6 +45,12 @@
                 android:name="autoStoreLocales"
                 android:value="true" />
         </service>
+
+        <!-- Foreground GPS service for pocket-mode run recording. -->
+        <service
+            android:name=".run.RunTrackingService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
     </application>
 
 </manifest>

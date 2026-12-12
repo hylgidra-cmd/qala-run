@@ -14,13 +14,24 @@ data class Player(
     val avatarData: String? = null,
 )
 
-/** A city the game is played in. Ids are the API's. */
-enum class City(val id: String, val displayName: String) {
-    Nukus("nukus", "Nukus"),
-    Tashkent("tashkent", "Toshkent"),
-    Almaty("almaty", "Almaty"),
-    Istanbul("istanbul", "Istanbul"),
+/** A city the game is played in. Ids and coordinates match backend/app/geo/cities.py. */
+enum class City(
+    val id: String,
+    val displayName: String,
+    val centerLat: Double,
+    val centerLon: Double,
+    val west: Double,
+    val south: Double,
+    val east: Double,
+    val north: Double,
+) {
+    Nukus("nukus", "Nukus", 42.4531, 59.6103, 59.45, 42.36, 59.75, 42.55),
+    Tashkent("tashkent", "Toshkent", 41.2995, 69.2401, 69.05, 41.15, 69.45, 41.45),
+    Almaty("almaty", "Almaty", 43.2389, 76.8897, 76.70, 43.10, 77.10, 43.40),
+    Istanbul("istanbul", "Istanbul", 41.0082, 28.9784, 28.60, 40.80, 29.40, 41.30),
     ;
+
+    val bboxParam: String get() = "$west,$south,$east,$north"
 
     companion object {
         val Default = Nukus
